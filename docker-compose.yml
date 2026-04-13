@@ -1,0 +1,15 @@
+services:
+  telegram-transport:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: telegram-transports
+    environment:
+      PORT: 3000
+      REQUEST_TIMEOUT_MS: 5000
+    restart: unless-stopped
+
+networks:
+  default:
+    external: true
+    name: nginxproxymanager
